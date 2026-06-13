@@ -1,0 +1,3 @@
+This directory stores uploaded audio recordings (MP3, WAV, M4A).
+It is served as a static directory at /uploads on the backend.
+Do not delete this folder.

@@ -1,0 +1,14 @@
+// src/utils/ApiError.js
+// Custom API error class for consistent error handling
+
+class ApiError extends Error {
+  constructor(statusCode, message = "Something went wrong", errors = []) {
+    super(message);
+    this.statusCode = statusCode;
+    this.message = message;
+    this.errors = errors;
+    this.success = false;
+  }
+}
+
+module.exports = ApiError;

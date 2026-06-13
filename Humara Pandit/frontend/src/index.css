@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    @apply bg-cream-100 text-brown-900 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* Scrollbar — warm brown tones */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-200;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brown-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brown-500;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2
+           bg-brown-700 text-white text-sm font-semibold rounded-lg
+           hover:bg-brown-800
+           focus:outline-none focus:ring-2 focus:ring-brown-500 focus:ring-offset-2
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           no-underline cursor-pointer border-0 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2
+           bg-white text-brown-700 text-sm font-semibold rounded-lg
+           border border-brown-300
+           hover:bg-cream-100 hover:border-brown-400
+           focus:outline-none focus:ring-2 focus:ring-brown-400 focus:ring-offset-2
+           transition-all duration-200 no-underline cursor-pointer shadow-sm;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2
+           bg-red-600 text-white text-sm font-semibold rounded-lg
+           hover:bg-red-700
+           focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           border-0 cursor-pointer shadow-sm;
+  }
+
+  /* ── Form elements ───────────────────────────────────── */
+  .input-field {
+    @apply w-full px-3 py-2.5 text-sm
+           border border-brown-200 rounded-lg
+           bg-white text-brown-900 placeholder-brown-400
+           focus:outline-none focus:ring-2 focus:ring-brown-400 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .input-label {
+    @apply block text-sm font-semibold text-brown-700 mb-1;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ── Card ────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-brown-100 shadow-sm;
+  }
+
+  /* ── Status badges ───────────────────────────────────── */
+  .status-pending {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-semibold bg-amber-100 text-amber-800;
+  }
+
+  .status-completed {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-semibold bg-emerald-100 text-emerald-800;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease-in-out;
+  }
+  .animate-slide-in {
+    animation: slideIn 0.35s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative texture for sidebar header */
+  .mandala-bg {
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 55%);
+  }
+}
